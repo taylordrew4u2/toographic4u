@@ -23,10 +23,7 @@ add_action( 'wp_enqueue_scripts', 'tg4u_enqueue_assets' );
 
 function tg4u_home_meta() {
 	if ( ! is_front_page() ) { return; }
-	$description = get_option( 'blogdescription' );
-	if ( ! $description ) {
-		$description = 'Funny T-shirts and cute graphic tees with Y2K nostalgia and the deadpan mood of a 2004 away message. Shop baby tees, hoodies, and crewnecks from Too Graphic 4U.';
-	}
+	$description = 'Funny T-shirts, cute graphic tees, fitted baby tees, hoodies, and crewnecks with Y2K nostalgia and 2004 internet attitude. Shop Too Graphic 4U.';
 	$site_name = get_bloginfo( 'name' );
 	echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
 	echo '<meta property="og:type" content="website">' . "\n";
