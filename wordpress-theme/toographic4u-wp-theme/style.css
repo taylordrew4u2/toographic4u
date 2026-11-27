@@ -3,7 +3,7 @@ Theme Name: Too Graphic 4U
 Theme URI: https://toographic4u.com
 Author: Taylor Drew
 Description: A 2004-era punk personal website theme with WooCommerce storefront support.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: toographic4u
@@ -247,3 +247,22 @@ h1 em,h2 em{color:var(--pink);text-shadow:1px 1px 0 var(--ink);-webkit-text-stro
  .chat-content strong{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+.clip-assistant{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.clip-assistant>*{pointer-events:auto}
+.clip-message{position:relative;width:min(270px,calc(100vw - 36px));padding:17px 42px 15px 17px;background:#fff;border:1px solid var(--ink);box-shadow:4px 4px 0 var(--pink);color:var(--ink)}
+.clip-message:after{content:"";position:absolute;right:19px;bottom:-9px;width:15px;height:15px;background:#fff;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg)}
+.clip-message[hidden]{display:none}
+.clip-label{display:block;margin-bottom:7px;color:var(--pink-dark);font:8px/1.4 var(--pixel);letter-spacing:.035em}
+.clip-message p{margin:0;font:bold 14px/1.35 Arial,Helvetica,sans-serif}
+.clip-close{position:absolute;top:5px;right:7px;width:30px;height:30px;border:0;background:transparent;font:24px/1 Arial,Helvetica,sans-serif;cursor:pointer}
+.clip-mascot{width:62px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#fff;border:1px solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.clip-mascot:hover{transform:translateY(-3px) rotate(-5deg);box-shadow:4px 6px 0 var(--pink)}
+.clip-mascot svg{width:34px;height:34px;overflow:visible}
+.clip-mascot svg path{fill:none;stroke:var(--pink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.clip-mascot svg circle{fill:var(--ink)}
+.clip-mascot span{font:7px/1 var(--pixel);letter-spacing:.04em}
+.falling-glitter{position:fixed;top:-24px;z-index:80;pointer-events:none;color:var(--pink);text-shadow:0 1px 0 #fff,1px 2px 0 var(--ink);animation:tg4u-glitter-fall 3.2s ease-in forwards}
+@keyframes tg4u-glitter-fall{0%{opacity:0;transform:translate3d(0,-8px,0) rotate(0)}12%{opacity:.95}88%{opacity:.85}100%{opacity:0;transform:translate3d(var(--glitter-drift),78vh,0) rotate(var(--glitter-spin))}}
+@media(max-width:680px){.clip-assistant{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));gap:8px}.clip-message{width:min(246px,calc(100vw - 28px));padding:15px 38px 14px 14px}.clip-message p{font-size:13px}.clip-mascot{width:54px;height:54px}.clip-mascot svg{width:29px;height:29px}.clip-label{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.clip-mascot{transition:none}.falling-glitter{display:none}}
