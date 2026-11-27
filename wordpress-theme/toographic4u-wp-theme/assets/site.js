@@ -35,18 +35,24 @@
     const mascot = assistant.querySelector(".clip-mascot");
     const close = assistant.querySelector(".clip-close");
     const lines = [
-      "Have you tried turning your life off and back on?",
-      "Your away message is still doing numbers.",
-      "AIM says you're away. Same.",
-      "Your top 8 was a hostile work environment.",
-      "The internet used to beep. We had no idea how good we had it.",
-      "You've got mail. It is probably a bill.",
-      "Do you want to save this conversation? It won't help.",
-      "Do not let me name the boat. I will.",
-      "You're doing great. By 2004 standards.",
-      "I was promised a dancing baby. Where is it?",
-      "Your screen name was legally too revealing.",
-      "This website has a visitor counter in its heart."
+      "Your MySpace song just started blasting in the computer lab.",
+      "Your AIM away message was a song lyric and a cry for help.",
+      "Your flip phone took nine business days to send one blurry photo.",
+      "Burning a CD for your crush and naming it something cryptic. Big move.",
+      "Your mom picked up the house phone during your AIM conversation.",
+      "Downloading one ringtone cost more than the whole song.",
+      "Your MySpace Top 8 was basically the Supreme Court.",
+      "You typed 'k' with T9 and hit 5 four times first.",
+      "That iPod had 300 songs and 8,000 scratches.",
+      "You took 40 MySpace selfies before one made the profile.",
+      "Waiting for your crush to comment 'hey' on your bulletin.",
+      "The family computer was in the living room. No privacy. Just vibes.",
+      "Your first digital camera ate AA batteries for breakfast.",
+      "You had a ringtone that was just a MIDI version of a real song.",
+      "Writing 'BRB' in your away message, then vanishing until tomorrow.",
+      "Your iPod playlist had a name that was supposed to explain your whole personality.",
+      "Playing Snake on a Nokia instead of paying attention in class.",
+      "Signing a yearbook with the same lyric you put in your AIM profile."
     ];
     let lineIndex = 0;
     let dismissed = false;
