@@ -19,6 +19,7 @@
 		<div class="mood-tabs" role="group" aria-label="Filter products by category"><button class="mood-tab is-active" data-filter="all" aria-pressed="true">Everything</button><button class="mood-tab" data-filter="tee" aria-pressed="false">Funny T-shirts</button><button class="mood-tab" data-filter="baby-tee" aria-pressed="false">Baby tees</button><button class="mood-tab" data-filter="hoodie" aria-pressed="false">Hoodies</button><button class="mood-tab" data-filter="crewneck" aria-pressed="false">Crewnecks</button></div>
 		<div id="product-grid" class="product-grid" aria-live="polite">
 			<?php
+			$products = array();
 			if ( function_exists( 'wc_get_products' ) ) :
 				$products = wc_get_products( array( 'status' => 'publish', 'limit' => 8, 'orderby' => 'date', 'order' => 'DESC' ) );
 				foreach ( $products as $product ) :
@@ -28,7 +29,7 @@
 					<article class="product-card" data-category="<?php echo esc_attr( $filter_key ); ?>">
 						<a class="product-image" href="<?php echo esc_url( get_permalink( $product_id ) ); ?>" aria-label="View <?php echo esc_attr( $product->get_name() ); ?>"><?php echo wp_kses_post( $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy' ) ) ); ?><?php if ( $product->is_on_sale() ) : ?><span class="product-tag">on sale</span><?php endif; ?></a>
 						<div class="product-meta"><div><p><?php echo esc_html( $product->get_name() ); ?></p><p class="product-type"><?php echo esc_html( wc_get_product_category_list( $product_id, ', ', '', '' ) ? wp_strip_all_tags( wc_get_product_category_list( $product_id, ', ', '', '' ) ) : 'Graphic tee' ); ?></p></div><span><?php echo wp_kses_post( $product->get_price_html() ); ?></span></div>
-						<?php if ( $product->is_purchasable() && $product->is_in_stock() ) : ?><a class="product-buy" href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" data-quantity="1" data-product_id="<?php echo esc_attr( $product_id ); ?>" data-product_sku="<?php echo esc_attr( $product->get_sku() ); ?>" rel="nofollow"><?php echo esc_html( $product->add_to_cart_text() ); ?> +</a><?php else : ?><a class="product-buy" href="<?php echo esc_url( get_permalink( $product_id ) ); ?>">View details ↗</a><?php endif; ?>
+						<?php if ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) : ?><a class="product-buy" href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" rel="nofollow">Add to bag +</a><?php else : ?><a class="product-buy" href="<?php echo esc_url( get_permalink( $product_id ) ); ?>">View details ↗</a><?php endif; ?>
 					</article>
 					<?php
 				endforeach;
