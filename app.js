@@ -34,8 +34,12 @@
     }
     bagContent.innerHTML = bag.map(line => {
       const product = products.find(item => item.id === line.id);
-      return product ? `<p><strong>${product.name}</strong> × ${line.quantity}<br>${money(product.price * line.quantity)}</p>` : "";
-    }).join("") + "<p>Checkout links will be added with the first product listings.</p>";
+      if (!product) return "";
+      const checkout = product.checkoutUrl
+        ? `<a class="button button-dark" href="${product.checkoutUrl}" target="_blank" rel="noopener noreferrer">Buy this item <span aria-hidden="true">↗</span></a>`
+        : "<p>Checkout link coming soon for this item.</p>";
+      return `<div class="bag-line"><p><strong>${product.name}</strong> × ${line.quantity}<br>${money(product.price * line.quantity)}</p>${checkout}</div>`;
+    }).join("");
   }
   function addToBag(id) {
     const line = bag.find(item => item.id === id);
