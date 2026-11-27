@@ -3,7 +3,7 @@ Theme Name: Too Graphic 4U
 Theme URI: https://toographic4u.com
 Author: Taylor Drew
 Description: A 2004-era punk personal website theme with WooCommerce storefront support.
-Version: 1.0.1
+Version: 1.1.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: toographic4u
@@ -45,3 +45,205 @@ h1,h2,h3,p{margin-top:0}h1{font-family:Arial Black,Verdana,sans-serif;font-size:
 @media(max-width:800px){.site-header{min-height:67px;padding:9px 15px}.wordmark{font-size:13px}.primary-nav{gap:5px}.primary-nav a{padding:7px 9px}.hero{padding:38px 5vw;min-height:510px;gap:2vw}.hero-art{height:340px}.tee-shape{width:205px;height:250px}.chat-window{top:32px}.section-wrap{padding:55px 5vw}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.about-seo,.faq-section{gap:4vw}}
 @media(max-width:560px){.announcement{min-height:28px;gap:5px;font-size:7px;letter-spacing:0}.site-header{min-height:60px;padding:7px 11px}.wordmark{font-size:10px}.wordmark span{padding:3px 5px}.primary-nav{display:none;position:absolute;top:57px;left:0;right:0;background:#d4cfd1;border:2px ridge #fff;padding:10px;flex-direction:column;align-items:stretch;gap:4px}.primary-nav.is-open{display:flex}.primary-nav a{text-align:center;padding:10px}.menu-toggle{display:flex;width:34px;height:33px;background:#d2cdd0;border:2px outset #fff;align-items:center;justify-content:center;flex-direction:column;gap:4px;margin-left:auto;margin-right:7px}.menu-toggle span{display:block;width:13px;height:2px;background:var(--ink)}.bag-button{padding:7px 8px;font-size:8px}.hero{grid-template-columns:1fr;padding:35px 16px 30px;gap:0;min-height:0}.hero-copy{max-width:470px}.hero h1{font-size:clamp(41px,11vw,55px)}.hero-description{font-size:12px;max-width:320px}.hero-art{height:260px;margin:0 auto -4px;width:min(100%,340px)}.hero-art:before{inset:27px 3px 18px}.tee-shape{height:205px;width:175px;right:3%;bottom:15px}.tee-shape span{font-size:23px}.chat-window{left:2%;top:20px;width:70%}.chat-title{min-height:23px;padding:2px 5px;font-size:7px}.chat-content{padding:10px 11px 8px}.chat-content strong{font-size:15px}.chat-label{font-size:7px;margin-bottom:5px}.online-status{margin-top:7px;font-size:7px}.burst-one{width:57px;height:57px;right:0;top:4px;font-size:7px}.burst-two{width:49px;height:49px;left:0;bottom:16px;font-size:9px}.spark-one{left:0;top:95px;font-size:19px}.spark-two{right:0;bottom:83px;font-size:17px}.hero-sticker{right:23%;bottom:0;padding:4px 6px;font-size:6px}.ticker{height:29px}.ticker-track{gap:20px}.ticker-track span{font-size:7px}.section-wrap{padding:45px 16px}.section-heading{display:block;margin-bottom:18px}.section-heading>p{margin-top:11px;font-size:11px}.section-heading h2,.about-seo h2,.faq-section h2{font-size:clamp(31px,10vw,43px)}.mood-tabs{margin-right:-16px}.mood-tab{padding:7px 9px;font-size:9px}.product-meta{font-size:10px}.product-buy{font-size:9px}.empty-store{min-height:205px;padding:20px 15px}.empty-doodle{right:8%;top:10px}.empty-store h3{font-size:20px}.quote-band{padding:52px 18px}.quote-doodle{right:5%;font-size:38px;top:6px}.quote-band h2{font-size:clamp(32px,10vw,44px)}.about-seo,.faq-section{grid-template-columns:1fr;gap:19px}.about-seo-copy p{font-size:11px}.faq-list details{padding:12px 0}.faq-list summary{font-size:11px}.site-footer{grid-template-columns:1fr auto;padding:21px 14px}.site-footer p{grid-column:1/-1;grid-row:2}.back-top{grid-column:2;grid-row:1}.site-footer small{grid-row:3}.woocommerce main,.woocommerce-page main{padding:30px 16px 45px}.woocommerce ul.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.woocommerce ul.products:before,.woocommerce ul.products:after{display:none}.woocommerce ul.products li.product{width:auto!important;margin:0!important}.page-shell{padding:42px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Visual refresh: 2004 punk zine, with the legibility of a current shop. */
+:root{--ink:#171316;--pink:#eb347c;--pink-dark:#a71951;--paper:#f1edeb;--panel:#e4dedd;--silver:#bdb6b9;--gray:#5c5358;--white:#fff;--pixel:'Silkscreen','Courier New',monospace;--body:Arial,Helvetica,sans-serif}
+html{scroll-padding-top:86px}
+body{background:#171316;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;letter-spacing:0}
+main{max-width:1200px;background:var(--paper);border:0;box-shadow:none}
+.announcement{max-width:1200px;min-height:32px;padding:6px 14px;background:var(--pink);border:0;font:10px/1.3 var(--pixel);letter-spacing:.025em}
+.site-header{max-width:1200px;min-height:76px;padding:12px clamp(18px,5vw,60px);background:#f7f4f2;border:0;border-bottom:1px solid #d2c9cc;box-shadow:0 3px 0 rgba(23,19,22,.08)}
+.wordmark{font-size:clamp(13px,1.5vw,18px);letter-spacing:-.09em;text-shadow:none}
+.wordmark span{margin-left:5px;padding:4px 7px;background:var(--pink);border:0;letter-spacing:-.06em;text-shadow:none}
+.primary-nav{gap:6px;font-size:14px}
+.primary-nav a{padding:9px 13px;background:transparent;border:1px solid transparent;box-shadow:none}
+.primary-nav a:hover,.primary-nav a:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bag-button{padding:10px 13px;background:var(--ink);border:1px solid var(--ink);box-shadow:none;font:700 11px Arial,Helvetica,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.bag-button:hover{background:var(--pink);border-color:var(--pink)}
+.hero{min-height:500px;padding:clamp(42px,6vw,78px) clamp(22px,7vw,82px);gap:clamp(20px,4vw,56px);background-color:#d9d2d4;background-image:radial-gradient(circle,rgba(23,19,22,.12) 1px,transparent 1.5px);background-size:11px 11px;border:0;overflow:hidden}
+.hero:after{display:none}
+.hero-copy{max-width:620px}
+.eyebrow{font:10px/1.5 var(--pixel);letter-spacing:.035em;margin-bottom:14px}
+.eyebrow-star{color:var(--pink-dark)}
+h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(56px,7.4vw,94px);font-weight:900;letter-spacing:-.085em;line-height:.84;margin-bottom:24px;text-shadow:2px 2px 0 #fff}
+h1 em,h2 em{color:var(--pink);text-shadow:1px 1px 0 var(--ink);-webkit-text-stroke:0}
+.hero-description{max-width:410px;font-size:17px;line-height:1.45;margin-bottom:22px;font-weight:600}
+.button{min-height:48px;padding:0 17px;background:var(--pink);border:1px solid var(--ink);color:#fff;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+.button:hover{background:var(--ink);border-style:solid}
+.hero-note{font:9px/1.4 var(--pixel);margin-top:16px}
+.hero-art{height:390px;min-width:0}
+.hero-art:before{inset:31px 15px 22px;border:1px solid #fff;background:repeating-linear-gradient(45deg,#e9e4e5 0,#e9e4e5 12px,#d6cfd2 12px,#d6cfd2 24px);box-shadow:5px 5px 0 var(--ink);transform:rotate(-3deg)}
+.chat-window{top:39px;left:2%;width:76%;background:#f8f6f5;border:1px solid #fff;box-shadow:4px 5px 0 var(--ink);transform:rotate(-2deg)}
+.chat-title{min-height:29px;padding:5px 9px;background:linear-gradient(90deg,#e84387,#f3a9c7 65%,#ded6d9);font:bold 10px Arial,Helvetica,sans-serif}
+.chat-content{padding:17px 19px 15px}
+.chat-label{font:9px/1.4 var(--pixel);margin-bottom:9px}
+.chat-content strong{font:900 clamp(18px,2.4vw,29px)/1.02 Arial,Helvetica,sans-serif;letter-spacing:-.07em}
+.online-status{margin-top:12px;font:9px var(--pixel)}
+.tee-shape{height:265px;width:225px;right:4%;bottom:15px;background:#fff;border:1px solid #fff;outline:1px solid var(--ink);filter:drop-shadow(4px 5px 0 #30262b);transform:rotate(5deg)}
+.tee-shape span{font-size:26px;color:var(--pink-dark)}
+.burst-one{width:70px;height:70px;top:5px;right:0;background:#fff;border:1px solid var(--ink);box-shadow:2px 3px 0 var(--ink)}
+.burst-two{width:58px;height:58px;bottom:18px;left:2%;border:1px solid var(--ink);box-shadow:2px 3px 0 var(--ink)}
+.spark{font-size:24px}
+.hero-sticker{right:21%;bottom:0;padding:6px 9px;background:#f4eece;border:1px dashed var(--ink);font:8px/1.3 var(--pixel);box-shadow:2px 2px 0 var(--ink)}
+.ticker{height:38px;border:0;box-shadow:0 3px 0 #fff}
+.ticker-track{gap:35px;animation-duration:40s}
+.ticker-track span{font:9px var(--pixel);letter-spacing:.06em}
+.ticker-track b{color:var(--pink);font-size:16px}
+.section-wrap{padding:clamp(48px,7vw,82px) clamp(22px,7vw,82px)}
+.section-heading{align-items:end;gap:28px;margin-bottom:28px}
+.section-heading h2,.about-seo h2,.faq-section h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(38px,5vw,62px);font-weight:900;letter-spacing:-.075em;line-height:.9}
+.section-heading>p{max-width:340px;font-size:15px;line-height:1.5;font-weight:500}
+.mood-tabs{gap:8px;padding:2px 2px 15px;margin-bottom:13px}
+.mood-tab{padding:10px 14px;background:#f8f6f5;border:1px solid #bdb4b8;box-shadow:2px 2px 0 var(--ink);font:700 12px Arial,Helvetica,sans-serif}
+.mood-tab:hover,.mood-tab.is-active{background:var(--pink);border-color:var(--ink);color:#fff;border-style:solid}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.product-image{aspect-ratio:1/1;background:#fff;border:1px solid #d6cccf;box-shadow:3px 3px 0 var(--ink)}
+.product-card:nth-child(4n+2) .product-image,.product-card:nth-child(4n+3) .product-image,.product-card:nth-child(4n+4) .product-image{background:#fff}
+.product-image img{width:100%;height:100%;padding:3%;object-fit:contain;object-position:center}
+.product-tag{top:12px;left:12px;padding:5px 8px;background:#f4eece;border:1px solid var(--ink);font:8px var(--pixel);box-shadow:1px 1px 0 var(--ink)}
+.product-meta{gap:12px;padding-top:13px;font-size:14px;line-height:1.35}
+.product-meta>div{min-width:0}
+.product-meta>span{white-space:nowrap;font-weight:800}
+.product-type{font-size:11px;color:var(--gray)}
+.product-buy{margin-top:7px;font-size:12px;padding:8px 0}
+.empty-store{min-height:250px;padding:30px;background:#e4dedd;border:1px solid #b9aeb3;outline:1px dashed #8e777d}
+.empty-store h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em}
+.empty-store>p:last-child{max-width:480px;font-size:15px;line-height:1.5}
+.quote-band{padding:clamp(54px,8vw,90px) 24px;background:#1d181b;border:0;color:#fff}
+.quote-band .eyebrow{color:#f1b2ca}
+.quote-band h2{font:bold clamp(38px,6vw,70px)/.95 Arial,Helvetica,sans-serif;letter-spacing:-.075em;text-shadow:2px 2px 0 var(--pink-dark)}
+.quote-band>p:not(.eyebrow){max-width:550px;font-size:16px;line-height:1.5}
+.quote-doodle{color:var(--pink);text-shadow:none}
+.text-link{font:10px/1.5 var(--pixel);color:#ffb3d0}
+.about-seo{grid-template-columns:.85fr 1.15fr;gap:8vw;background:#e5dedd;border-top:1px solid #fff}
+.about-seo-copy p{font-size:15px;line-height:1.75;margin-bottom:18px}
+.faq-section{grid-template-columns:.8fr 1.2fr;gap:7vw;background:#f7f4f2;border-top:1px solid #d2c9cc}
+.faq-list details{border-top:1px solid #c8bec2;padding:17px 0}
+.faq-list details:last-child{border-bottom:1px solid #c8bec2}
+.faq-list summary{font-size:15px;line-height:1.4}
+.faq-list details p{font-size:14px;line-height:1.6}
+.site-footer{max-width:1200px;padding:30px clamp(22px,5vw,60px);grid-template-columns:1fr 1fr auto;gap:14px;border:0;border-top:1px solid #51464c}
+.site-footer p{font-size:13px}
+.site-footer small{font-size:11px}
+.woocommerce main,.woocommerce-page main{padding:clamp(30px,5vw,64px) clamp(22px,7vw,82px) 72px}
+.page-shell{background:var(--paper);border:0;min-height:55vh;padding:clamp(35px,6vw,72px) clamp(22px,7vw,82px)}
+.page-shell h1{font-size:clamp(38px,6vw,72px);line-height:.92}
+.woocommerce-products-header__title,.woocommerce div.product .product_title{font-family:Arial,Helvetica,sans-serif;font-size:clamp(34px,5vw,58px);line-height:.96;letter-spacing:-.075em}
+.woocommerce ul.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.woocommerce ul.products:before,.woocommerce ul.products:after{display:none}
+.woocommerce ul.products li.product{float:none;width:auto!important;margin:0!important;min-width:0}
+.woocommerce ul.products li.product a img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:3%;background:#fff;border:1px solid #d6cccf;box-shadow:3px 3px 0 var(--ink)}
+.woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:15px;line-height:1.35}
+.woocommerce ul.products li.product .price,.woocommerce div.product p.price{font-size:15px;color:var(--pink-dark);font-weight:800}
+.woocommerce div.product{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);align-items:start;gap:clamp(28px,6vw,72px)}
+.woocommerce div.product div.images,.woocommerce div.product div.summary{float:none;width:auto!important;margin:0}
+.woocommerce div.product div.images img{width:100%;height:auto;max-height:760px;object-fit:contain;background:#fff;border:1px solid #d6cccf;box-shadow:4px 4px 0 var(--ink)}
+.woocommerce div.product div.images .flex-control-thumbs{display:flex;gap:10px;margin-top:14px}
+.woocommerce div.product div.images .flex-control-thumbs li{float:none;width:72px}
+.woocommerce div.product div.images .flex-control-thumbs img{border:1px solid #c9bec2;box-shadow:none}
+.woocommerce div.product .summary{padding-top:8px}
+.woocommerce div.product form.cart{margin-top:24px}
+.woocommerce div.product form.cart .variations{font-size:14px}
+.woocommerce div.product form.cart .variations select,.woocommerce form .form-row input.input-text,.woocommerce form .form-row textarea{min-height:44px;padding:10px 12px;background:#fff;border:1px solid #a99da2;border-radius:0;font-size:15px}
+.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit{min-height:43px;padding:11px 16px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:0;font-size:13px;box-shadow:3px 3px 0 var(--pink)}
+.woocommerce a.button:hover,.woocommerce button.button:hover,.woocommerce input.button:hover{border:1px solid var(--pink);background:var(--pink);color:#fff}
+.woocommerce-message,.woocommerce-info{border-top-color:var(--pink)}
+.woocommerce table.shop_table{border:1px solid #c8bec2;background:#fff;border-radius:0;font-size:14px}
+.woocommerce table.shop_table th,.woocommerce table.shop_table td{padding:13px}
+.woocommerce div.product .woocommerce-tabs ul.tabs{padding:0}
+.woocommerce div.product .woocommerce-tabs ul.tabs li{background:#e4dedd;border:1px solid #c8bec2;border-radius:0}
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active{background:#fff}
+@media(max-width:900px){
+ .product-grid,.woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{grid-template-columns:1fr .9fr;padding-inline:5vw;min-height:460px}
+ .hero-art{height:340px}
+ .tee-shape{width:195px;height:235px}
+ .about-seo,.faq-section{gap:5vw}
+}
+@media(max-width:680px){
+ html{scroll-padding-top:72px}
+ body{font-size:15px;background:#171316}
+ .announcement{min-height:34px;padding:6px 10px;gap:6px;font-size:7px}
+ .site-header{position:sticky;top:0;min-height:62px;padding:8px 14px;gap:8px}
+ .wordmark{font-size:12px}
+ .wordmark span{padding:4px 6px}
+ .primary-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:10px 14px 14px;background:#f7f4f2;border-bottom:1px solid #c8bec2;box-shadow:0 5px 10px rgba(23,19,22,.12);flex-direction:column;align-items:stretch;gap:0}
+ .primary-nav.is-open{display:flex}
+ .primary-nav a{padding:13px 7px;border:0;border-bottom:1px solid #d8cfd2;font-size:15px}
+ .menu-toggle{display:flex;flex:0 0 40px;width:40px;height:38px;background:#f7f4f2;border:1px solid #a99da2;align-items:center;justify-content:center;flex-direction:column;gap:5px;margin:0 0 0 auto}
+ .menu-toggle span{width:15px;height:2px;background:var(--ink)}
+ .bag-button{padding:10px 10px;font-size:10px}
+ main{border:0}
+ .hero{grid-template-columns:1fr;min-height:0;padding:38px 20px 25px;gap:2px}
+ .hero-copy{max-width:530px}
+ h1{max-width:10ch;font-size:clamp(50px,13vw,72px);line-height:.86;margin-bottom:19px}
+ .eyebrow{font-size:8px}
+ .hero-description{max-width:35ch;font-size:16px}
+ .hero-note{font-size:7px}
+ .hero-art{width:min(100%,390px);height:285px;margin:5px auto 0}
+ .hero-art:before{inset:25px 10px 20px}
+ .chat-window{top:29px;width:76%}
+ .chat-title{font-size:9px}
+ .chat-content{padding:13px 14px 12px}
+ .chat-content strong{font-size:19px}
+ .tee-shape{width:170px;height:200px;right:3%;bottom:13px}
+ .tee-shape span{font-size:21px}
+ .burst-one{width:52px;height:52px;font-size:7px}
+ .burst-two{width:45px;height:45px;bottom:16px;font-size:8px}
+ .spark-one{top:90px}
+ .spark-two{bottom:73px}
+ .hero-sticker{right:21%;bottom:0;padding:4px 6px;font-size:6px}
+ .ticker{height:34px}
+ .ticker-track{gap:22px;animation-duration:48s}
+ .ticker-track span{font-size:7px}
+ .section-wrap{padding:48px 20px}
+ .section-heading{display:block;margin-bottom:21px}
+ .section-heading h2,.about-seo h2,.faq-section h2{font-size:clamp(34px,10vw,48px)}
+ .section-heading>p{max-width:38ch;margin-top:12px;font-size:14px}
+ .mood-tabs{margin:0 -20px 13px;padding:2px 20px 13px}
+ .mood-tab{padding:10px 12px;font-size:11px}
+ .product-grid,.woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .product-image{aspect-ratio:1/1}
+ .product-image img{padding:2%}
+ .product-tag{top:7px;left:7px;padding:4px 6px;font-size:7px}
+ .product-meta{display:block;padding-top:10px;font-size:12px;line-height:1.35}
+ .product-meta>span{display:block;margin-top:5px;font-size:12px}
+ .product-type{font-size:10px}
+ .product-buy{min-height:38px;margin-top:4px;padding:10px 0;font-size:11px}
+ .empty-store{min-height:220px;padding:24px 16px}
+ .empty-store h3{font-size:24px}
+ .empty-store>p:last-child{font-size:14px}
+ .quote-band{padding:52px 20px}
+ .quote-band h2{font-size:clamp(34px,10vw,50px)}
+ .quote-band>p:not(.eyebrow){max-width:36ch;font-size:14px}
+ .quote-doodle{right:5%;top:6px;font-size:34px}
+ .about-seo,.faq-section{grid-template-columns:1fr;gap:20px}
+ .about-seo-copy p{font-size:14px;line-height:1.7}
+ .faq-list summary{font-size:14px}
+ .faq-list details p{font-size:13px}
+ .site-footer{grid-template-columns:1fr auto;padding:23px 18px;gap:12px}
+ .site-footer p{grid-column:1/-1;grid-row:2;font-size:12px}
+ .back-top{grid-column:2;grid-row:1}
+ .site-footer small{grid-column:1/-1;grid-row:3;font-size:10px}
+ .woocommerce main,.woocommerce-page main,.page-shell{padding:34px 20px 48px}
+ .woocommerce-products-header__title,.woocommerce div.product .product_title{font-size:clamp(34px,10vw,48px)}
+ .woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:13px}
+ .woocommerce div.product{grid-template-columns:1fr;gap:25px}
+ .woocommerce div.product div.images img{max-height:560px}
+ .woocommerce div.product .summary{padding-top:0}
+ .woocommerce div.product form.cart .variations select{width:100%;max-width:100%}
+ .woocommerce div.product form.cart .button{width:100%;min-height:48px}
+ .woocommerce div.product .woocommerce-tabs ul.tabs{display:flex;gap:5px;overflow-x:auto;white-space:nowrap}
+ .woocommerce div.product .woocommerce-tabs ul.tabs li{flex:0 0 auto}
+ .woocommerce table.shop_table{font-size:12px}
+ .woocommerce table.shop_table th,.woocommerce table.shop_table td{padding:8px}
+}
+@media(max-width:380px){
+ .wordmark{font-size:10px}
+ .product-grid,.woocommerce ul.products{gap:20px 9px}
+ .product-meta{font-size:11px}
+ .hero-art{height:260px}
+ .chat-title{font-size:8px}
+ .chat-content strong{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
