@@ -27,7 +27,7 @@
 					$filter_key = tg4u_product_filter_key( $product_id );
 					?>
 					<article class="product-card" data-category="<?php echo esc_attr( $filter_key ); ?>">
-						<a class="product-image" href="<?php echo esc_url( get_permalink( $product_id ) ); ?>" aria-label="View <?php echo esc_attr( $product->get_name() ); ?>"><?php echo wp_kses_post( $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy' ) ) ); ?><?php if ( $product->is_on_sale() ) : ?><span class="product-tag">on sale</span><?php endif; ?></a>
+						<a class="product-image" href="<?php echo esc_url( get_permalink( $product_id ) ); ?>" aria-label="View <?php echo esc_attr( $product->get_name() ); ?>"><?php echo wp_kses_post( $product->get_image( 'full', array( 'loading' => 'lazy', 'decoding' => 'async' ) ) ); ?><?php if ( $product->is_on_sale() ) : ?><span class="product-tag">on sale</span><?php endif; ?></a>
 						<div class="product-meta"><div><p><?php echo esc_html( $product->get_name() ); ?></p><p class="product-type"><?php echo esc_html( wc_get_product_category_list( $product_id, ', ', '', '' ) ? wp_strip_all_tags( wc_get_product_category_list( $product_id, ', ', '', '' ) ) : 'Graphic tee' ); ?></p></div><span><?php echo wp_kses_post( $product->get_price_html() ); ?></span></div>
 						<?php if ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) : ?><a class="product-buy" href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" rel="nofollow">Add to bag +</a><?php else : ?><a class="product-buy" href="<?php echo esc_url( get_permalink( $product_id ) ); ?>">View details ↗</a><?php endif; ?>
 					</article>
