@@ -14,6 +14,34 @@
 		</div>
 	</section>
 	<div class="ticker" aria-label="Funny graphic tees, baby tees, hoodies and crewnecks"><div class="ticker-track"><span>NO ONE WAS OKAY IN 2004</span><b>✳</b><span>FUNNY GRAPHIC TEES</span><b>✳</b><span>CUTE BABY TEES</span><b>✳</b><span>NO ONE WAS OKAY IN 2004</span><b>✳</b><span>FUNNY GRAPHIC TEES</span><b>✳</b><span>CUTE BABY TEES</span><b>✳</b></div></div>
+	<?php
+$christmas_products = function_exists( 'wc_get_products' )
+    ? wc_get_products( array( 'category' => array( 'christmas' ), 'status' => 'publish', 'limit' => -1, 'orderby' => 'date', 'order' => 'DESC' ) )
+    : array();
+$christmas_products = array_slice( array_filter( $christmas_products, static function ( $item ) { return $item->is_visible(); } ), 0, 3 );
+?>
+<section id="christmas" aria-labelledby="christmas-title" style="padding:clamp(18px,3vw,32px) clamp(20px,7vw,82px);background:#381728;color:#fff2f6;border-bottom:3px double #eabccc;scroll-margin-top:5rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px">
+        <h2 id="christmas-title" style="margin:0;font-size:clamp(23px,4vw,36px);letter-spacing:-.045em;line-height:1.12"><span aria-hidden="true" style="color:#ffacca">✳</span> Christmas Collection</h2>
+        <?php if ( empty( $christmas_products ) ) : ?>
+            <p style="margin:0;color:#ffc8dd;font-family:var(--pixel,monospace);font-size:12px">Coming soon</p>
+        <?php else : ?>
+            <a style="padding:10px 0;color:#ffc8dd;text-decoration:underline" href="<?php echo esc_url( get_term_link( 'christmas', 'product_cat' ) ); ?>">Shop the Christmas collection <span aria-hidden="true">↗</span></a>
+        <?php endif; ?>
+    </div>
+    <?php if ( $christmas_products ) : ?>
+        <ul style="list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+            <?php foreach ( $christmas_products as $item ) : ?>
+                <li><a style="display:flex;align-items:center;gap:12px;color:inherit" href="<?php echo esc_url( $item->get_permalink() ); ?>">
+                    <?php echo wp_kses_post( $item->get_image( 'woocommerce_thumbnail', array( 'alt' => '', 'loading' => 'lazy', 'style' => 'width:64px;height:76px;object-fit:contain;background:#fff' ) ) ); ?>
+                    <span><strong><?php echo esc_html( $item->get_name() ); ?></strong><br><?php echo wp_kses_post( $item->get_price_html() ); ?></span>
+                </a></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php else : ?>
+        <p style="margin:8px 0 0;font:italic 14px/1.5 Verdana,sans-serif">Away message: “my gingerbread house has a guy upstairs.”</p>
+    <?php endif; ?>
+</section>
 	<section class="shop-section section-wrap" id="shop">
 		<div class="section-heading"><div><p class="eyebrow">welcome to the shop</p><h2>Same <em>problems.</em></h2></div><p>Funny graphic tees, baby tees, hoodies, and crewnecks for nostalgia with a bad attitude.</p></div>
 		<div class="mood-tabs" role="group" aria-label="Filter products by category"><button class="mood-tab is-active" data-filter="all" aria-pressed="true">Everything</button><button class="mood-tab" data-filter="tee" aria-pressed="false">Funny T-shirts</button><button class="mood-tab" data-filter="baby-tee" aria-pressed="false">Baby tees</button><button class="mood-tab" data-filter="hoodie" aria-pressed="false">Hoodies</button><button class="mood-tab" data-filter="crewneck" aria-pressed="false">Crewnecks</button></div>
