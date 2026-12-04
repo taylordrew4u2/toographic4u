@@ -37,3 +37,52 @@
 
 @media(max-width:680px){#christmas .holiday-globe{width:70px;height:80px}#christmas .holiday-shake{min-height:44px}}
 .tg-store .product-card .product-image,.tg-store .product-image img,.woocommerce ul.products li.product a img,.woocommerce div.product div.images,.woocommerce div.product div.images img{background-color:#fff;mix-blend-mode:normal}.tg-categories a{padding:4px 12px;border:1px solid currentColor}.woocommerce button.single_add_to_cart_button.button.alt,.woocommerce a.checkout-button.button.alt{background:#162dde;color:#fff}.clip-message[hidden]{display:none}
+
+.woocommerce.single-product main,
+.woocommerce-page.woocommerce-cart main,
+.woocommerce-page.woocommerce-checkout main {
+    background-color: #fff;
+}
+
+.woocommerce.single-product div.product > * {
+    min-width: 0;
+}
+
+.woocommerce.single-product div.product .woocommerce-tabs,
+.woocommerce.single-product div.product .related,
+.woocommerce.single-product div.product .up-sells {
+    grid-column: 1 / -1;
+}
+
+.woocommerce.single-product .woocommerce-Tabs-panel {
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+}
+
+.woocommerce.single-product .woocommerce-Tabs-panel img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 680px) {
+    .woocommerce.single-product div.product {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .woocommerce.single-product .tg4u-fit-guide {
+        overflow-x: auto;
+    }
+}
+
+.woocommerce.single-product .tg4u-fit-guide summary {
+    padding-block: 12px;
+    cursor: pointer;
+}
+
+@media (max-width: 680px) {
+    .woocommerce.single-product form.cart .quantity {
+        margin-bottom: 8px;
+    }
+    .woocommerce.single-product form.cart .quantity input {
+        min-height: 44px;
+    }
+}
