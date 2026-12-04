@@ -36,3 +36,4 @@
 #christmas .holiday-shake:active { border-style: inset; }
 
 @media(max-width:680px){#christmas .holiday-globe{width:70px;height:80px}#christmas .holiday-shake{min-height:44px}}
+.tg-store .product-card .product-image,.tg-store .product-image img,.woocommerce ul.products li.product a img,.woocommerce div.product div.images,.woocommerce div.product div.images img{background-color:#fff;mix-blend-mode:normal}.tg-categories a{padding:4px 12px;border:1px solid currentColor}.woocommerce button.single_add_to_cart_button.button.alt,.woocommerce a.checkout-button.button.alt{background:#162dde;color:#fff}.clip-message[hidden]{display:none}

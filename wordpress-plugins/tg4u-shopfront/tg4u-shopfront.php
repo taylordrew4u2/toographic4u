@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Too Graphic 4U Shopfront
  * Description: Product-led homepage and accessible WooCommerce shopping controls.
- * Version: 1.0.0
+ * Version: 1.0.1
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +16,7 @@ add_filter( 'template_include', static function ( $template ) {
 
 add_action( 'wp_enqueue_scripts', static function () {
 	if ( tg4u_shopfront_enabled() ) {
-		wp_enqueue_style( 'tg4u-shopping', plugins_url( 'shopping.css', __FILE__ ), array(), '1.0.0' );
+		wp_enqueue_style( 'tg4u-shopping', plugins_url( 'shopping.css', __FILE__ ), array(), '1.0.1' );
 	}
 }, 100 );
 
@@ -44,3 +44,46 @@ add_action( 'woocommerce_after_add_to_cart_form', static function () {
 		echo '</nav>';
 	}
 } );
+
+add_filter( 'woocommerce_product_add_to_cart_text', static function ( $label, $product ) {
+	if ( tg4u_shopfront_enabled() && $product->is_type( 'variable' ) && $product->is_in_stock() && $product->is_purchasable() ) {
+		return 'Choose size';
+	}
+	return $label;
+}, 10, 2 );
+
+add_action( 'woocommerce_before_shop_loop', static function () {
+	if ( ! tg4u_shopfront_enabled() || ! is_shop() ) {
+		return;
+	}
+	$terms = get_terms( array( 'taxonomy' => 'product_cat', 'slug' => array( 'funny-t-shirts', 'baby-tees', 'hoodies', 'crewnecks', 'christmas' ), 'hide_empty' => true ) );
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return;
+	}
+	echo '<nav class="tg-help tg-categories" aria-label="Shop by category">';
+	foreach ( $terms as $term ) {
+		$url = get_term_link( $term );
+		if ( ! is_wp_error( $url ) ) {
+			printf( '<a href="%s">%s</a>', esc_url( $url ), esc_html( $term->name ) );
+		}
+	}
+	echo '</nav>';
+}, 12 );
+
+add_action( 'wp_footer', static function () {
+	if ( ! tg4u_shopfront_enabled() ) {
+		return;
+	}
+	?>
+	<script>
+	if (window.matchMedia('(max-width:680px)').matches) {
+		const bubble = document.querySelector('[data-clip-message]');
+		const toggle = document.querySelector('.clip-mascot');
+		if (bubble && toggle) {
+			bubble.hidden = true;
+			toggle.setAttribute('aria-expanded', 'false');
+		}
+	}
+	</script>
+	<?php
+}, 25 );
