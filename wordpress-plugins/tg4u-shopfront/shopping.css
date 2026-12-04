@@ -1,0 +1,38 @@
+.tg-store{background:white;color:#111;max-width:1200px;margin:auto}.tg-store section{scroll-margin-top:80px}.tg-hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(24px,5vw,70px);padding:clamp(25px,5vw,64px);border-bottom:2px solid #111}.tg-handle,.tg-bar{font:700 .9rem/1.4 monospace}.tg-handle{color:#162dde}.tg-handle span{color:#111;font-weight:400}.tg-store h1{font:bold clamp(3.2rem,7vw,6.5rem)/.92 Georgia,serif;letter-spacing:-.055em;margin:.28em 0;text-transform:none}.tg-store h1 em{color:#c51725}.tg-deck{font:1.1rem/1.5 Verdana,sans-serif;max-width:34ch}.tg-action,.tg-store .product-buy{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:8px 16px;background:#162dde;color:white;font:bold .9rem/1.3 Verdana,sans-serif;border:2px solid #111;border-radius:0;box-shadow:2px 2px #111}.tg-window{display:grid;min-width:0;border:2px solid #111;background:#fff;color:#111;box-shadow:4px 4px #111}.tg-bar{display:flex;justify-content:space-between;padding:6px 12px;background:#162dde;color:white}.tg-bar span{color:#ffdc00}.tg-window img{width:100%;height:clamp(190px,22vw,300px);object-fit:contain}.tg-feature-title,.tg-feature-buy{padding:0 12px 8px}.tg-feature-title{font:700 clamp(18px,2vw,26px)/1.1 Georgia,serif}.tg-feature-buy,.tg-all,.tg-help a,.tg-holiday a{color:#1129b9;font-weight:700;text-decoration:underline;text-underline-offset:.18em}.tg-holiday,.tg-notes{padding:18px clamp(18px,5vw,60px);border-bottom:1px solid #111}.tg-holiday{border-left:7px solid #cb1927}.tg-holiday h2,.tg-notes h2,.tg-store #shop h2{font:bold italic clamp(26px,4vw,42px)/1.05 Georgia,serif;margin:.3em 0}.tg-holiday a,.tg-all,.tg-help a{display:inline-flex;align-items:center;min-height:44px}.tg-store .section-wrap{background:white}.tg-store .mood-tabs{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}.tg-store .mood-tab{min-height:44px}.tg-store .mood-tab.is-active{background:#111;color:white}.tg-store .product-card[hidden]{display:none}.tg-store .product-meta{align-items:start}.tg-store .product-meta a{font-weight:700}.tg-store .product-image img{object-fit:contain}.tg-help{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0;font:14px/1.4 Verdana,sans-serif}.tg-store summary{cursor:pointer;padding:12px 0}.tg-store :focus-visible,.tg-help a:focus-visible{outline:3px solid #162dde;outline-offset:3px}.tg-all{margin-top:20px}.woocommerce-cart .clip-assistant,.woocommerce-checkout .clip-assistant{display:none}.woocommerce .single_add_to_cart_button,.woocommerce .checkout-button{min-height:44px}.tg-store .product-image{background:white}
+@media(max-width:680px){.tg-hero{grid-template-columns:1fr;padding:22px 18px;gap:22px}.tg-window{grid-template-columns:minmax(115px,40%) 1fr;grid-template-rows:auto 1fr auto}.tg-bar{grid-column:1/-1}.tg-window img{grid-column:1;grid-row:2/4;height:155px}.tg-feature-title{align-self:end;padding-top:12px}.tg-feature-buy{font-size:13px}.tg-store .product-buy{width:100%;font-size:13px}.tg-store .product-meta>span{display:block}.tg-store .product-grid{align-items:start}.tg-store h1{max-width:12ch}.tg-notes{font-size:15px}}
+
+.tg-holiday{display:flow-root}.tg-holiday .holiday-souvenir{float:right;margin-left:12px}
+#christmas .holiday-souvenir { display: grid; justify-items: center; gap: 4px; }
+#christmas .holiday-globe { display: block; position: relative; width: 116px; height: 132px; }
+#christmas .holiday-glass {
+    position: absolute; overflow: hidden; inset: 0 1px 18px; border-radius: 50%; border: 2px solid #275454;
+    background: radial-gradient(ellipse at 23% 22%, #fff9 0 4%, transparent 5%), radial-gradient(ellipse at 70% 18%, #ffffed 0 2%, transparent 3%), linear-gradient(#83b9bd, #c5e2dc 65%, #fff9ec 66%);
+    box-shadow: inset 2px 1px 0 white, inset -4px -3px 0 #567f7d70;
+}
+#christmas .holiday-fir {
+    position: absolute; left: 6%; bottom: 20%; width: 32%; height: 47%; background: linear-gradient(100deg,#2e7266 52%,#174c48 53%);
+    clip-path: polygon(45% 0,56% 0,56% 12%,65% 12%,65% 23%,75% 23%,75% 33%,66% 33%,66% 42%,78% 42%,78% 52%,89% 52%,89% 63%,73% 63%,73% 72%,87% 72%,87% 82%,100% 82%,100% 92%,57% 92%,57% 100%,43% 100%,43% 92%,0 92%,0 82%,13% 82%,13% 72%,27% 72%,27% 63%,11% 63%,11% 52%,22% 52%,22% 42%,34% 42%,34% 33%,25% 33%,25% 23%,35% 23%,35% 12%,45% 12%);
+}
+#christmas .holiday-fir.far { left: 68%; bottom: 24%; height: 34%; width: 23%; }
+#christmas .holiday-house {
+    position: absolute; bottom: 17%; left: 33%; width: 40%; height: 30%; background: #bc754d; border: 2px solid #78432f;
+    box-shadow: inset 3px 0 #f5bd8b, inset -3px 0 #945136, 0 3px #98b4a6;
+}
+#christmas .holiday-house::before {
+    content: ''; position: absolute; left: -17%; top: -59%; width: 134%; height: 75%; background: linear-gradient(#fff9ed 0 22%, #b35345 22% 54%, #fff9ed 54% 73%, #9b4339 73%);
+    clip-path: polygon(45% 0,60% 0,60% 15%,70% 15%,70% 30%,80% 30%,80% 48%,90% 48%,90% 66%,100% 66%,100% 100%,0 100%,0 66%,10% 66%,10% 48%,20% 48%,20% 30%,32% 30%,32% 15%,45% 15%);
+}
+#christmas .holiday-house::after {
+    content: ''; position: absolute; inset: 28% 13% 37% 55%; background: linear-gradient(90deg, transparent 42%, #834634 43% 57%, transparent 58%), linear-gradient(transparent 42%, #834634 43% 57%, transparent 58%), #ffdf8e;
+    border: 1px solid #874531; box-shadow: -13px 8px 0 1px #7a3b33;
+}
+#christmas .holiday-flakes {
+    position: absolute; inset: -40% 0 0; pointer-events: none;
+    background-image: radial-gradient(circle,#fff 0 1px,transparent 1.6px),radial-gradient(circle,#fffcde 0 1.5px,transparent 2px);
+    background-size: 17px 23px, 29px 31px; background-position: 3px 4px, 13px 11px;
+}
+#christmas .holiday-base { position: absolute; width: 70%; height: 18%; bottom: 2%; left: 15%; background: linear-gradient(#b94b64 0 16%,#80233e 16% 40%,#a23850 40% 74%,#6d2238 74%); border: 2px solid #562b39; border-radius: 5px 5px 9px 9px; color: #fff0c8; text-align: center; font: bold 13px/1.3 Georgia,serif; letter-spacing: .12em; }
+#christmas .holiday-shake { min-height: 32px; padding: 4px 10px; border: 2px outset #f6d5c7; background: #f7dbce; color: #61273a; font: bold 11px Verdana,sans-serif; cursor: pointer; }
+#christmas .holiday-shake:active { border-style: inset; }
+
+@media(max-width:680px){#christmas .holiday-globe{width:70px;height:80px}#christmas .holiday-shake{min-height:44px}}

@@ -1,0 +1,76 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+get_header();
+$items = tg4u_available_cards( array() );
+$holiday = tg4u_available_cards( array( 'category' => array( 'christmas' ), 'limit' => 8 ) );
+$season = in_array( wp_date( 'n' ), array( '11', '12' ), true );
+$feature = $season && $holiday ? $holiday[0] : ( $items[0] ?? null );
+$shop_url = wc_get_page_permalink( 'shop' );
+?>
+<main id="main" class="tg-store">
+<section class="tg-hero" aria-labelledby="tg-heading">
+<div class="tg-intro">
+<p class="tg-handle">xXtooGraphic4UXx <span>is away</span></p>
+<h1 id="tg-heading">Nobody was happy in <em>2004.</em></h1>
+<p class="tg-deck">Funny graphic tees for everyone who said it in an away message first.</p>
+<a class="tg-action" href="#shop">Shop the collection <span aria-hidden="true">↓</span></a>
+</div>
+<?php if ( $feature ) : ?>
+<a class="tg-window" href="<?php echo esc_url( $feature->get_permalink() ); ?>">
+<span class="tg-bar"><?php echo $season && $holiday ? 'holiday attachment' : 'new attachment'; ?> <span aria-hidden="true">✦</span></span>
+<?php echo wp_kses_post( $feature->get_image( 'full', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width:680px) 90vw, 450px', 'alt' => '' ) ) ); ?>
+<span class="tg-feature-title"><?php echo esc_html( $feature->get_name() ); ?></span>
+<span class="tg-feature-buy"><?php echo wp_kses_post( $feature->get_price_html() ); ?> · <?php echo $feature->is_type( 'variable' ) ? 'Choose size' : 'View item'; ?> →</span>
+</a>
+<?php endif; ?>
+</section>
+<?php if ( $season ) : ?>
+<section id="christmas" class="tg-holiday"><div class="holiday-souvenir">
+                <span class="holiday-globe" role="img" aria-label="A tiny gingerbread house in a Christmas snow globe">
+                    <span class="holiday-glass"><span class="holiday-fir"></span><span class="holiday-fir far"></span><span class="holiday-house"></span><span class="holiday-flakes"></span></span>
+                    <span class="holiday-base" aria-hidden="true">✦ ♥ ✦</span>
+                </span>
+                <button type="button" class="holiday-shake" hidden>Shake globe</button></div><h2>Christmas collection</h2>
+<?php if ( $holiday ) : foreach ( $holiday as $gift ) : ?>
+<a href="<?php echo esc_url( $gift->get_permalink() ); ?>">Shop <?php echo esc_html( $gift->get_name() ); ?> · <?php echo wp_kses_post( $gift->get_price_html() ); ?> →</a>
+<?php endforeach; else : ?><p>Holiday away message up soon. <a href="#shop">Shop the current collection</a></p><?php endif; ?></section>
+<script>
+(() => {
+    const card = document.getElementById('christmas');
+    const flakes = card.querySelector('.holiday-flakes');
+    const globe = card.querySelector('.holiday-globe');
+    const button = card.querySelector('.holiday-shake');
+    if (!globe.animate) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+        [globe, flakes].forEach(part => part.getAnimations().forEach(animation => animation.cancel()));
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            flakes.style.backgroundPosition = flakes.style.backgroundPosition === '8px 10px' ? '3px 4px' : '8px 10px';
+            return;
+        }
+        globe.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(7deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0)'}], {duration:430});
+        flakes.animate([{transform:'translateY(0)'},{transform:'translateY(26%)'}], {duration:1300, iterations:2, easing:'ease-out'});
+    });
+})();
+</script>
+<?php endif; ?>
+<section class="section-wrap" id="shop">
+<h2>Shop by fit</h2>
+<div class="mood-tabs" role="group" aria-label="Filter clothes">
+<?php foreach ( array( 'all' => 'Everything', 'tee' => 'Graphic tees', 'baby-tee' => 'Baby tees', 'hoodie' => 'Hoodies', 'crewneck' => 'Sweatshirts' ) as $key => $label ) : ?>
+<button type="button" class="mood-tab<?php echo 'all' === $key ? ' is-active' : ''; ?>" data-filter="<?php echo esc_attr( $key ); ?>" aria-pressed="<?php echo 'all' === $key ? 'true' : 'false'; ?>"><?php echo esc_html( $label ); ?></button>
+<?php endforeach; ?></div>
+<div class="product-grid">
+<?php foreach ( $items as $product ) : $key = tg4u_product_filter_key( $product->get_id() ); ?>
+<article class="product-card" data-category="<?php echo esc_attr( $key ); ?>">
+<a class="product-image" href="<?php echo esc_url( $product->get_permalink() ); ?>" aria-label="<?php echo esc_attr( $product->get_name() ); ?>"><?php echo wp_kses_post( $product->get_image( 'full', array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width:680px) 44vw, 360px' ) ) ); ?></a>
+<div class="product-meta"><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( $product->get_name() ); ?></a><span><?php echo wp_kses_post( $product->get_price_html() ); ?></span></div>
+<a class="product-buy" href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo $product->is_type( 'variable' ) ? 'Choose size' : 'View item'; ?> →</a>
+</article>
+<?php endforeach; ?></div>
+<a class="tg-all" href="<?php echo esc_url( $shop_url ); ?>">Browse the full shop →</a>
+</section>
+<section class="tg-notes" id="about"><h2>Your MySpace top 8 could not save you.</h2><p>Graphic tees, fitted baby tees and sweatshirts for people who remember exactly who moved them to number nine.</p></section>
+<section class="tg-notes" id="faq"><h2>Before you order</h2><details><summary>Which size should I choose?</summary><p>Open the item to see its measurements and available sizes. Compare the measurements with a shirt you like, then select your size and add it to your bag.</p></details><nav class="tg-help" aria-label="Shopping help"><?php tg4u_shopfront_policy_links(); ?></nav></section>
+</main>
+<?php get_footer(); ?>
