@@ -4,7 +4,13 @@ get_header();
 $items = tg4u_available_cards( array() );
 $holiday = tg4u_available_cards( array( 'category' => array( 'christmas' ), 'limit' => 8 ) );
 $season = in_array( wp_date( 'n' ), array( '11', '12' ), true );
-$feature = $season && $holiday ? $holiday[0] : ( $items[0] ?? null );
+// The supplier's Christmas category also contains evergreen prints.
+$today = wp_date( 'Y-m-d' );
+$campaign_hero = array();
+if ( '2026-12-09' <= $today && $today <= '2026-12-24' ) {
+	$campaign_hero = tg4u_available_cards( array( 'include' => array( 443 ), 'category' => array( 'christmas' ), 'limit' => 1 ) );
+}
+$feature = $campaign_hero[0] ?? ( $items[0] ?? null );
 $shop_url = wc_get_page_permalink( 'shop' );
 ?>
 <main id="main" class="tg-store">
@@ -17,7 +23,7 @@ $shop_url = wc_get_page_permalink( 'shop' );
 </div>
 <?php if ( $feature ) : ?>
 <a class="tg-window" href="<?php echo esc_url( $feature->get_permalink() ); ?>">
-<span class="tg-bar"><?php echo $season && $holiday ? 'holiday attachment' : 'new attachment'; ?> <span aria-hidden="true">✦</span></span>
+<span class="tg-bar"><?php echo $campaign_hero ? 'holiday attachment' : 'new attachment'; ?> <span aria-hidden="true">✦</span></span>
 <?php echo wp_kses_post( $feature->get_image( 'full', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width:680px) 90vw, 450px', 'alt' => '' ) ) ); ?>
 <span class="tg-feature-title"><?php echo esc_html( $feature->get_name() ); ?></span>
 <span class="tg-feature-buy"><?php echo wp_kses_post( $feature->get_price_html() ); ?> · <?php echo $feature->is_type( 'variable' ) ? 'Choose size' : 'View item'; ?> →</span>
