@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Too Graphic 4U Shopfront
  * Description: Product-led homepage and accessible WooCommerce shopping controls.
- * Version: 1.0.2
+ * Version: 1.0.3
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +16,7 @@ add_filter( 'template_include', static function ( $template ) {
 
 add_action( 'wp_enqueue_scripts', static function () {
 	if ( tg4u_shopfront_enabled() ) {
-		wp_enqueue_style( 'tg4u-shopping', plugins_url( 'shopping.css', __FILE__ ), array(), '1.0.2' );
+		wp_enqueue_style( 'tg4u-shopping', plugins_url( 'shopping.css', __FILE__ ), array(), '1.0.3' );
 	}
 }, 100 );
 
