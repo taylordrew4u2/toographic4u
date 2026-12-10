@@ -41,6 +41,10 @@ $shop_url = wc_get_page_permalink( 'shop' );
 <p class="tg-deck">Christmas graphic tees, baby tees and drop-shoulder cuts.</p>
 <div class="tg-campaign-actions"><a class="tg-action" href="<?php echo esc_url( $christmas_url ); ?>">Shop Christmas <span aria-hidden="true">→</span></a>
 <a class="tg-all" href="#shop">Shop all merch</a></div>
+<?php if ( isset( $items[0] ) && 533 === (int) $items[0]->get_id() ) : ?>
+<p class="tg-new-arrival"><strong>New arrival</strong><br>
+<a class="tg-all" href="<?php echo esc_url( $items[0]->get_permalink() ); ?>">I’m Here for the Snow sweatshirt · <?php echo wp_kses_post( $items[0]->get_price_html() ); ?> · Choose size →</a></p>
+<?php endif; ?>
 <?php else : ?>
 <h1 id="tg-heading">Nobody was happy in <em>2004.</em></h1>
 <p class="tg-deck">Funny graphic tees for everyone who said it in an away message first.</p>
