@@ -10,6 +10,25 @@ $campaign_hero = array();
 if ( '2026-12-09' <= $today && $today <= '2026-12-24' ) {
 	$campaign_hero = tg4u_available_cards( array( 'include' => array( 443 ), 'category' => array( 'christmas' ), 'limit' => 1 ) );
 }
+$christmas_url = null;
+$christmas_picks = array();
+if ( '2026-12-10' <= $today && $today <= '2026-12-24' ) {
+    $term = get_term_by( 'slug', 'christmas', 'product_cat' );
+    $archive = $term ? get_term_link( $term ) : null;
+    if ( $archive && ! is_wp_error( $archive ) ) {
+        // Each group is one print family, ordered by the featured buyable cut.
+        $families = array( array( 459 ), array( 493, 358, 406, 432 ), array( 374, 451 ), array( 468, 399, 425 ), array( 443, 391, 485 ), array( 477, 410, 440 ) );
+        $available = tg4u_available_cards( array( 'category' => array( 'christmas' ), 'limit' => -1 ) );
+        $by_id = array();
+        foreach ( $available as $product ) { $by_id[ $product->get_id() ] = $product; }
+        foreach ( $families as $family ) {
+            foreach ( $family as $id ) {
+                if ( isset( $by_id[ $id ] ) ) { $christmas_picks[] = $by_id[ $id ]; break; }
+            }
+        }
+        if ( $christmas_picks ) { $christmas_url = $archive; }
+    }
+}
 $feature = $campaign_hero[0] ?? ( $items[0] ?? null );
 $shop_url = wc_get_page_permalink( 'shop' );
 ?>
@@ -17,9 +36,20 @@ $shop_url = wc_get_page_permalink( 'shop' );
 <section class="tg-hero" aria-labelledby="tg-heading">
 <div class="tg-intro">
 <p class="tg-handle">xXtooGraphic4UXx <span>is away</span></p>
+<?php if ( $christmas_url ) : ?>
+<h1 id="tg-heading">My mom printed the <em>Christmas chat.</em></h1>
+<p class="tg-deck">Christmas graphic tees, baby tees and drop-shoulder cuts.</p>
+<div class="tg-campaign-actions"><a class="tg-action" href="<?php echo esc_url( $christmas_url ); ?>">Shop Christmas <span aria-hidden="true">→</span></a>
+<a class="tg-all" href="#shop">Shop all merch</a></div>
+<?php if ( isset( $items[0] ) && 533 === (int) $items[0]->get_id() ) : ?>
+<p class="tg-new-arrival"><strong>New arrival</strong><br>
+<a class="tg-all" href="<?php echo esc_url( $items[0]->get_permalink() ); ?>">I’m Here for the Snow sweatshirt · <?php echo wp_kses_post( $items[0]->get_price_html() ); ?> · Choose size →</a></p>
+<?php endif; ?>
+<?php else : ?>
 <h1 id="tg-heading">Nobody was happy in <em>2004.</em></h1>
 <p class="tg-deck">Funny graphic tees for everyone who said it in an away message first.</p>
 <a class="tg-action" href="#shop">Shop the collection <span aria-hidden="true">↓</span></a>
+<?php endif; ?>
 </div>
 <?php if ( $feature ) : ?>
 <a class="tg-window" href="<?php echo esc_url( $feature->get_permalink() ); ?>">
@@ -37,7 +67,17 @@ $shop_url = wc_get_page_permalink( 'shop' );
                     <span class="holiday-base" aria-hidden="true">✦ ♥ ✦</span>
                 </span>
                 <button type="button" class="holiday-shake" hidden>Shake globe</button></div><h2>Christmas collection</h2>
-<?php if ( $holiday ) : foreach ( $holiday as $gift ) : ?>
+<?php if ( $christmas_url ) : ?>
+<p class="tg-print-note">AI-assisted styling. See each tee for original product photos and sizes.</p>
+<div class="tg-print-picks">
+<?php foreach ( $christmas_picks as $gift ) : ?>
+<a class="tg-print-card" href="<?php echo esc_url( $gift->get_permalink() ); ?>">
+<?php echo wp_kses_post( $gift->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'alt' => '', 'sizes' => '(max-width:680px) 45vw, 260px' ) ) ); ?>
+<span class="tg-print-name"><?php echo esc_html( $gift->get_name() ); ?></span>
+<span class="tg-print-price"><?php echo wp_kses_post( $gift->get_price_html() ); ?> · Choose size →</span></a>
+<?php endforeach; ?></div>
+<a class="tg-all" href="<?php echo esc_url( $christmas_url ); ?>">See the full Christmas collection →</a>
+<?php elseif ( $holiday ) : foreach ( $holiday as $gift ) : ?>
 <a href="<?php echo esc_url( $gift->get_permalink() ); ?>">Shop <?php echo esc_html( $gift->get_name() ); ?> · <?php echo wp_kses_post( $gift->get_price_html() ); ?> →</a>
 <?php endforeach; else : ?><p>Holiday away message up soon. <a href="#shop">Shop the current collection</a></p><?php endif; ?></section>
 <script>
