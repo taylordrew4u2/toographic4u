@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Too Graphic 4U Shopfront
  * Description: Product-led homepage and accessible WooCommerce shopping controls.
- * Version: 1.0.4
+ * Version: 1.0.6
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +16,7 @@ add_filter( 'template_include', static function ( $template ) {
 
 add_action( 'wp_enqueue_scripts', static function () {
 	if ( tg4u_shopfront_enabled() ) {
-		wp_enqueue_style( 'tg4u-shopping', plugins_url( 'shopping.css', __FILE__ ), array(), '1.0.4' );
+		wp_enqueue_style( 'tg4u-shopping', plugins_url( 'shopping.css', __FILE__ ), array(), '1.0.6' );
 	}
 }, 100 );
 
@@ -87,3 +87,93 @@ add_action( 'wp_footer', static function () {
 	</script>
 	<?php
 }, 25 );
+
+/** Preferred listing first, followed by interchangeable supplier listings. */
+function tg4u_equivalent_listings() {
+    return array( array( 297, 501 ), array( 399, 425 ), array( 410, 440 ),
+        array( 406, 358, 432 ), array( 485, 391 ), array( 451, 374 ) );
+}
+
+add_action( 'pre_get_posts', static function ( $query ) {
+    if ( ! tg4u_shopfront_enabled() || is_admin() || ! $query->is_main_query() ||
+        $query->is_feed() || $query->is_singular() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+        return;
+    }
+    $is_search = $query->is_search();
+    $is_tax = $query->is_tax( get_object_taxonomies( 'product' ) );
+    if ( ! $is_search && ! $is_tax && ! $query->is_post_type_archive( 'product' ) ) {
+        return;
+    }
+    $term = $is_tax ? $query->get_queried_object() : null;
+    if ( $is_tax && ! ( $term instanceof WP_Term ) ) {
+        return;
+    }
+    $excluded = wp_parse_id_list( $query->get( 'post__not_in' ) );
+    $included = wp_parse_id_list( $query->get( 'post__in' ) );
+    $duplicates = array();
+    foreach ( tg4u_equivalent_listings() as $family ) {
+        $representative = null;
+        foreach ( $family as $id ) {
+            if ( in_array( $id, $excluded, true ) || ( $included && ! in_array( $id, $included, true ) ) ) {
+                continue;
+            }
+            $product = wc_get_product( $id );
+            if ( ! $product || 'publish' !== $product->get_status() || ! $product->is_in_stock() ||
+                ! $product->is_purchasable() || ! in_array( $product->get_catalog_visibility(),
+                    array( 'visible', $is_search ? 'search' : 'catalog' ), true ) ) {
+                continue;
+            }
+            if ( $term ) {
+                $match = false;
+                $terms = get_the_terms( $id, $term->taxonomy );
+                if ( ! $terms || is_wp_error( $terms ) ) { continue; }
+                foreach ( $terms as $assigned ) {
+                    if ( $term->term_id === $assigned->term_id || term_is_ancestor_of( $term, $assigned, $term->taxonomy ) ) {
+                        $match = true;
+                        break;
+                    }
+                }
+                if ( ! $match ) { continue; }
+            }
+            $representative = $id;
+            break;
+        }
+        if ( $representative ) {
+            $duplicates = array_merge( $duplicates, array_diff( $family, array( $representative ) ) );
+        }
+    }
+    if ( $included ) {
+        // WordPress gives post__in precedence over post__not_in. An empty post__in matches all posts.
+        $query->set( 'post__in', array_values( array_diff( $included, $duplicates ) ) ?: array( 0 ) );
+    } else {
+        $query->set( 'post__not_in', array_values( array_unique( array_merge( $excluded, $duplicates ) ) ) );
+    }
+}, 99 );
+
+/* When a hoodie repeats its featured back view, show its verified zipper front there. */
+add_filter( 'woocommerce_product_get_gallery_image_ids', static function ( $gallery, $product ) {
+	if ( ! is_product() || ! is_array( $gallery ) || ! $product instanceof WC_Product ) {
+		return $gallery;
+	}
+	$production_views = array(
+		25  => array( 618, 617 ),
+		32  => array( 616, 615 ),
+		39  => array( 614, 613 ),
+		46  => array( 610, 609 ),
+		219 => array( 622, 621 ),
+	);
+	$id = $product->get_id();
+	if ( ! isset( $production_views[ $id ] ) ) {
+		return $gallery;
+	}
+	list( $back, $front ) = $production_views[ $id ];
+	$ids = array_map( 'intval', $gallery );
+	if ( (int) $product->get_image_id() !== $back || ! in_array( $back, $ids, true ) || ! wp_attachment_is_image( $front ) ) {
+		return $gallery;
+	}
+	$ids = array_diff( $ids, array( $back ) );
+	if ( ! in_array( $front, $ids, true ) ) {
+		array_unshift( $ids, $front );
+	}
+	return array_values( $ids );
+}, 10, 2 );

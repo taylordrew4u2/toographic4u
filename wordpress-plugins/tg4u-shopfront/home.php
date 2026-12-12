@@ -12,24 +12,52 @@ if ( '2026-12-09' <= $today && $today <= '2026-12-24' ) {
 }
 $christmas_url = null;
 $christmas_picks = array();
+$featured_family_ids = array();
 if ( '2026-12-10' <= $today && $today <= '2026-12-24' ) {
     $term = get_term_by( 'slug', 'christmas', 'product_cat' );
     $archive = $term ? get_term_link( $term ) : null;
     if ( $archive && ! is_wp_error( $archive ) ) {
         // Each group is one print family, ordered by the featured buyable cut.
-        $families = array( array( 459 ), array( 493, 358, 406, 432 ), array( 374, 451 ), array( 468, 399, 425 ), array( 443, 391, 485 ), array( 477, 410, 440 ) );
+        $families = array( array( 459 ), array( 493, 358, 406, 432 ), array( 451, 374 ), array( 468, 399, 425 ), array( 443, 391, 485 ), array( 477, 410, 440 ) );
         $available = tg4u_available_cards( array( 'category' => array( 'christmas' ), 'limit' => -1 ) );
         $by_id = array();
         foreach ( $available as $product ) { $by_id[ $product->get_id() ] = $product; }
         foreach ( $families as $family ) {
             foreach ( $family as $id ) {
-                if ( isset( $by_id[ $id ] ) ) { $christmas_picks[] = $by_id[ $id ]; break; }
+                if ( isset( $by_id[ $id ] ) ) {
+                    $christmas_picks[] = $by_id[ $id ];
+                    $featured_family_ids = array_merge( $featured_family_ids, $family );
+                    break;
+                }
             }
         }
         if ( $christmas_picks ) { $christmas_url = $archive; }
     }
 }
 $feature = $campaign_hero[0] ?? ( $items[0] ?? null );
+// Each holiday print has one front-page placement. All cuts remain in the shop archives.
+$feature_id = $feature ? $feature->get_id() : 0;
+if ( $feature_id ) {
+    $christmas_picks = array_filter( $christmas_picks, static function ( $product ) use ( $feature_id ) {
+        return $feature_id !== $product->get_id();
+    } );
+}
+$omit_from_grid = $featured_family_ids;
+$omit_from_grid[] = $feature_id;
+if ( $season && ! $christmas_url ) {
+    $holiday = array_filter( $holiday, static function ( $product ) use ( $feature_id ) {
+        return $feature_id !== $product->get_id();
+    } );
+    foreach ( $holiday as $gift ) { $omit_from_grid[] = $gift->get_id(); }
+}
+$available_ids = array_map( static function ( $product ) { return $product->get_id(); }, $items );
+foreach ( tg4u_equivalent_listings() as $group ) {
+    $available_group = array_values( array_intersect( $group, $available_ids ) );
+    $omit_from_grid = array_merge( $omit_from_grid, array_slice( $available_group, 1 ) );
+}
+$items = array_filter( $items, static function ( $product ) use ( $omit_from_grid ) {
+    return ! in_array( $product->get_id(), $omit_from_grid, true );
+} );
 $shop_url = wc_get_page_permalink( 'shop' );
 ?>
 <main id="main" class="tg-store">
@@ -40,11 +68,7 @@ $shop_url = wc_get_page_permalink( 'shop' );
 <h1 id="tg-heading">My mom printed the <em>Christmas chat.</em></h1>
 <p class="tg-deck">Christmas graphic tees, baby tees and drop-shoulder cuts.</p>
 <div class="tg-campaign-actions"><a class="tg-action" href="<?php echo esc_url( $christmas_url ); ?>">Shop Christmas <span aria-hidden="true">→</span></a>
-<a class="tg-all" href="#shop">Shop all merch</a></div>
-<?php if ( isset( $items[0] ) && 533 === (int) $items[0]->get_id() ) : ?>
-<p class="tg-new-arrival"><strong>New arrival</strong><br>
-<a class="tg-all" href="<?php echo esc_url( $items[0]->get_permalink() ); ?>">I’m Here for the Snow sweatshirt · <?php echo wp_kses_post( $items[0]->get_price_html() ); ?> · Choose size →</a></p>
-<?php endif; ?>
+<a class="tg-all" href="<?php echo esc_url( $shop_url ); ?>">Shop all merch</a></div>
 <?php else : ?>
 <h1 id="tg-heading">Nobody was happy in <em>2004.</em></h1>
 <p class="tg-deck">Funny graphic tees for everyone who said it in an away message first.</p>
